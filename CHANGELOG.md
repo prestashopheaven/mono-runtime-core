@@ -2,6 +2,13 @@
 
 All packages of this monorepo share one version. Per package details: its own `CHANGELOG.md`.
 
+## 1.1.1
+
+- `runtime-kit` 1.1.1: an upgrade that registers hooks twice in one request (two upgrade scripts, e.g. from an old Addons
+  version straight to the newest) no longer fails on PrestaShop 8 with a duplicate key in `hook_module`. PrestaShop 8
+  never empties its cache of hook ids with aliases after it creates a hook, so its own "already registered?" check
+  missed the first registration; `Installer` now re-reads the hook ids before each registration.
+
 ## 1.1.0
 
 - `runtime-kit` 1.1.0: tabs are synced with the definition on install and on every upgrade (`TabSynchronizer`,

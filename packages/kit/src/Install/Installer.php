@@ -135,6 +135,11 @@ final class Installer
             $hooks = array_values(array_unique(array_merge($hooks, UpdaterNotice::hooks())));
         }
         foreach ($hooks as $hook) {
+            // PrestaShop 8 never empties its cache of hook ids with aliases when it creates a hook (Hook::add() cleans
+            // a wrong cache key). registerHook() reads that cache to see whether the module is registered already, so
+            // a second registration in the same request (upgrade-2.0.0.php, then upgrade-2.1.0.php) missed the row of
+            // the first and inserted it again: duplicate key, failed upgrade. Re-read the hook ids first.
+            \Hook::getIdByName($hook, true, true);
             if (!$this->module->registerHook($hook)) {
                 return $this->fail(sprintf('Registering hook "%s" failed.', $hook));
             }

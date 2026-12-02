@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1] - 2026-12-02
+
+### Opgelost
+- `Installer::registerHooks()` (install, `syncDefinition()`, dus `Upgrade::apply()`): leest de hook-id's van PrestaShop
+  opnieuw vóór elke `registerHook()`. PrestaShop 8 leegt zijn cache van hook-id's met aliassen niet na het aanmaken van
+  een hook (`Hook::add()` wist een verkeerde sleutel); een tweede registratie in hetzelfde request (twee
+  upgrade-scripts achter elkaar, bijv. van een oude Addons-versie naar de nieuwste) zag de eerste dan niet en voegde de
+  rij opnieuw toe: duplicate key in `hook_module`, upgrade mislukt. Gevonden bij de upgrade van heaveninvoicecopy 2.0.0,
+  heavendeliverycopy 1.0.1 en heavencreditcopy 1.0.0 op PrestaShop 8.2.8.
+
 ## [1.1.0] - 2026-11-16
 
 ### Toegevoegd
